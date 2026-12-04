@@ -6,6 +6,8 @@
   <component name="ChangeListManager">
     <list default="true" id="cf0aa93c-2dec-45d8-811a-e65ca7c320be" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/MainProject/src/main/java/com/example/demo/nea_start/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/MainProject/src/main/java/com/example/demo/nea_start/Main.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/MainProject/src/main/java/com/example/demo/nea_start/Player.java" beforeDir="false" afterPath="$PROJECT_DIR$/MainProject/src/main/java/com/example/demo/nea_start/Player.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/MainProject/src/main/java/com/example/demo/nea_start/Raycaster.java" beforeDir="false" afterPath="$PROJECT_DIR$/MainProject/src/main/java/com/example/demo/nea_start/Raycaster.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />

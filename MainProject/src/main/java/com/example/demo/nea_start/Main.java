@@ -46,7 +46,9 @@ public class Main extends Application {
 
         // Add a player
         Player player = new Player(Color.YELLOW, 92, 92, 8);
+        Enemy enemy = new Enemy(Color.RED, 100, 100, 20);
         topDownViewMap.getChildren().add(player);
+        topDownViewMap.getChildren().add(enemy);
         for (int i = 0; i < player.ray.size(); i++) {
             topDownViewMap.getChildren().add(player.ray.get(i).getRay());
         }

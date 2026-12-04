@@ -13,6 +13,8 @@ public class Raycaster extends Line {
 
         setStroke(colour);
 
+        setOpacity(0.15);
+
         updateRay(startX, startY, angle, Main.MAP);
     }
 

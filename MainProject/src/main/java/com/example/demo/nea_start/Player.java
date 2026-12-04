@@ -36,7 +36,7 @@ public class Player extends Rectangle {
         double startAngle = getRotate() - FOV/2;
         double angleIncrememt = FOV / NUMRAYS;
         for (int i = 0; i < NUMRAYS; i++) {
-            ray.add(new Raycaster(Color.RED, getX() + getWidth() / 2, getY() + getHeight() / 2, startAngle + (i*angleIncrememt)));
+            ray.add(new Raycaster(Color.PURPLE, getX() + getWidth() / 2, getY() + getHeight() / 2, startAngle + (i*angleIncrememt)));
         }
     }
 
