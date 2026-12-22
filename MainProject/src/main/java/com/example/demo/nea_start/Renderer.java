@@ -4,7 +4,7 @@ import javafx.scene.Group;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 
-public class Renderer extends Group {
+public class  Renderer extends Group {
 
     private final double WIDTH;
     private final double HEIGHT;

@@ -135,7 +135,7 @@ public class Player extends Rectangle {
         for (int tileY = topTile; tileY <= bottomTile; tileY++) {
             for (int tileX = leftTile; tileX <= rightTile; tileX++) {
 
-                if (map[tileY][tileX] == 1) {
+                if (map[tileY][tileX] != 0) {
                     return true;
                 }
             }

@@ -6,7 +6,6 @@ import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
-import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 
 public class Main extends Application {
@@ -17,14 +16,16 @@ public class Main extends Application {
 
     // create a map, 1 represents a wall, 0 represents empty space to walk in
     public static final int[][] MAP = {
+
             {1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1},
             {1,0,0,0,1,0,0,0,0,0,1,0,0,0,0,1},
-            {1,0,1,0,1,0,1,1,1,0,1,0,1,1,0,1},
-            {1,0,1,0,0,0,0,0,1,0,0,0,0,1,0,1},
-            {1,0,1,1,1,1,0,1,1,1,1,0,0,1,0,1},
+            {1,0,2,0,1,0,1,1,1,0,1,0,3,3,0,1},
+            {1,0,2,0,0,0,0,0,1,0,0,0,0,3,0,1},
+            {1,0,2,2,2,2,0,1,1,1,1,0,0,3,0,1},
             {1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1},
             {1,0,0,1,1,1,0,0,0,0,1,0,1,1,0,1},
             {1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1}
+
     };
     @Override
     public void start(Stage stage) {
@@ -54,7 +55,7 @@ public class Main extends Application {
         }
 
         //Create First Person view
-        Renderer renderer = new Renderer((double) screenWidth, screenHeight);
+        Renderer renderer = new Renderer(screenWidth, screenHeight);
         firstPersonView.getChildren().add(renderer);
 
         // Add the checks to see if the player has pressed a key

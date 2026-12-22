@@ -92,7 +92,7 @@ public class Raycaster extends Line {
             //Check whether the tile is a wall
             if (mapY < 0 || mapY >= map.length || mapX < 0 || mapX >= map[0].length) {
                 hitWall = true;
-            } else if (map[mapY][mapX] == 1) {
+            } else if (map[mapY][mapX] != 0) {
                 hitWall = true;
             }
         }
