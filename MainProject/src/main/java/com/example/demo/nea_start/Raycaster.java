@@ -7,6 +7,7 @@ public class Raycaster extends Line {
     private double distance;
     private boolean verticalWall = false;
     private double angle;
+    private final int[] wallTile = new int[2];
 
     public Raycaster(Color colour, double startX, double startY, double angle){
         super();
@@ -92,8 +93,12 @@ public class Raycaster extends Line {
             //Check whether the tile is a wall
             if (mapY < 0 || mapY >= map.length || mapX < 0 || mapX >= map[0].length) {
                 hitWall = true;
+                wallTile[0] = mapX;
+                wallTile[1] = mapY;
             } else if (map[mapY][mapX] != 0) {
                 hitWall = true;
+                wallTile[0] = mapX;
+                wallTile[1] = mapY;
             }
         }
         drawLine line = new drawLine(changeDistX, changeDistY, sideDistX, sideDistY);
@@ -107,8 +112,8 @@ public class Raycaster extends Line {
 
         distance *= Map.TILE_SIZE;
 
-        double endX = (x + rayDirX * distance)-1;
-        double endY = (y + rayDirY * distance)+1;
+        double endX = x + rayDirX * (distance - 1);
+        double endY = y + rayDirY * (distance - 1);
 
         setEndX(endX);
         setEndY(endY);
@@ -124,6 +129,8 @@ public class Raycaster extends Line {
     public double getDistance() {
         return distance;
     }
+
+    public int[] getWallTile(){return wallTile;}
 
     public boolean isVerticalWall() {
         return verticalWall;

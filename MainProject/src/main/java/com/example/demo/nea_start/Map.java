@@ -5,6 +5,7 @@ import javafx.scene.input.KeyCode;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import java.util.HashMap;
+import java.util.Objects;
 
 public class Map {
 
@@ -16,7 +17,6 @@ public class Map {
     // create dictionary to match array integers with color/design of wall
     static HashMap<Integer, Color> wallColours = new HashMap<>();
 
-
     // Get Map input
     public Map(int [][] MAP) {
         Map.MAP = MAP;
@@ -25,9 +25,12 @@ public class Map {
         wallColours.put(1, Color.WHITE);
         wallColours.put(2, Color.RED);
         wallColours.put(3, Color.BLUE);
+        wallColours.put(4, Color.GREEN);
+        wallColours.put(5, Color.YELLOW);
+        wallColours.put(6, Color.ORANGE);
+        wallColours.put(7, Color.PURPLE);
+
     }
-
-
 
     // loop through map and draw depending on current number
     static void drawMap(Group topDownView) {
@@ -47,34 +50,36 @@ public class Map {
                         //TILE_SIZE - GAP
                 );
 
-                if (MAP[row][col] == 1) {
-                    // White wall
-                    wall.setFill(wallColours.get(1));
-                } else if(MAP[row][col] == 2){
-                    // Red wall
-                    wall.setFill(wallColours.get(2));
-                } else if(MAP[row][col] == 3){
-                    // Blue wall
-                    wall.setFill(wallColours.get(3));
-                }else {
-                    // Empty space
-                    wall.setFill((Color.BLACK));
+                switch (MAP[row][col]){
+
+                    // create walls with corresponding colours
+                    case 1 -> wall.setFill(wallColours.get(1));
+                    case 2 -> wall.setFill(wallColours.get(2));
+                    case 3 -> wall.setFill(wallColours.get(3));
+                    case 4 -> wall.setFill(wallColours.get(4));
+                    case 5 -> wall.setFill(wallColours.get(5));
+                    case 6 -> wall.setFill(wallColours.get(6));
+                    case 7 -> wall.setFill(wallColours.get(7));
+
+                    // create empty space
+                    case 0 -> wall.setFill(Color.BLACK);
                 }
+
                 topDownView.getChildren().add(wall);
             }
         }
     }
     // Display map if TAB key pressed
     public void keyPressed(KeyCode key) {
-        switch (key) {
-            case TAB -> openMap = true;
+        if (Objects.requireNonNull(key) == KeyCode.TAB) {
+            openMap = true;
         }
     }
 
     // Stop displaying map if TAB key released
     public void keyReleased(KeyCode key) {
-        switch (key) {
-            case TAB -> openMap = false;
+        if (Objects.requireNonNull(key) == KeyCode.TAB) {
+            openMap = false;
         }
     }
 }

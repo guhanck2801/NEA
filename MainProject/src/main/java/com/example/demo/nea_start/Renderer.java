@@ -29,7 +29,7 @@ public class  Renderer extends Group {
                 HEIGHT / 2
         );
 
-        sky.setFill(Color.LIGHTBLUE);
+        sky.setFill(Color.ANTIQUEWHITE);
 
         // Floor
         Rectangle floor = new Rectangle(
@@ -39,7 +39,7 @@ public class  Renderer extends Group {
                 HEIGHT / 2
         );
 
-        floor.setFill(Color.DARKGRAY);
+        floor.setFill(Color.BLACK);
 
         getChildren().addAll(sky, floor);
     }
@@ -98,9 +98,9 @@ public class  Renderer extends Group {
 
             // Make vertical and horizontal walls look different
             if (ray.isVerticalWall()) {
-                wallSlice.setFill(Color.WHITE);
+                wallSlice.setFill(Map.wallColours.get(Map.MAP[ray.getWallTile()[1]][ray.getWallTile()[0]]));
             } else {
-                wallSlice.setFill(Color.GRAY);
+                wallSlice.setFill(Map.wallColours.get(Map.MAP[ray.getWallTile()[1]][ray.getWallTile()[0]]).darker());
             }
 
             getChildren().add(wallSlice);

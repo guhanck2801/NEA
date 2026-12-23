@@ -13,12 +13,12 @@ public class Player extends Rectangle {
 
     // Create array containing all the rays. Typial FOV in a raycaster is 60 degrees.
     public ArrayList<Raycaster> ray = new ArrayList<>();
-    private final double FOV  = 60;
+    final double FOV  = 60;
     private final int NUMRAYS = Main.screenWidth;
 
     // assign values for max speed and rotation speed
     private final double MAXSPEED = 2.5;
-    private final double ROTATIONSPEED = 2.5;
+    private final double ROTATIONSPEED = 2;
 
 
     // Create the player
